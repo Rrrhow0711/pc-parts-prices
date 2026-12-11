@@ -1,0 +1,27 @@
+{
+  "parts": [
+    { "id": "ddr5-16gb", "name": "DDR5 16GB", "category": "記憶體" },
+    { "id": "ddr4-16gb", "name": "DDR4 16GB", "category": "記憶體" },
+    { "id": "rtx-5060-ti-16gb", "name": "RTX 5060 Ti 16GB", "category": "顯示卡" },
+    { "id": "rtx-5070", "name": "RTX 5070", "category": "顯示卡" },
+    { "id": "rtx-5070-ti", "name": "RTX 5070 Ti", "category": "顯示卡" },
+    { "id": "ryzen-7-9800x3d", "name": "Ryzen 7 9800X3D", "category": "處理器" },
+    { "id": "i7-14700", "name": "Intel i7-14700", "category": "處理器" },
+    { "id": "core-ultra-7-265k", "name": "Core Ultra 7 265K", "category": "處理器" }
+  ],
+  "days": [
+    {
+      "date": "2026-12-11",
+      "prices": {
+        "ddr5-16gb": { "price": 7884, "product": "ADATA DDR5 16GB", "shop": "PChome" },
+        "ddr4-16gb": { "price": 5696, "product": "Kingston FURY Beast DDR4 16GB", "shop": "PChome" },
+        "rtx-5060-ti-16gb": { "price": 25590, "product": "ASUS Dual RTX 5060 Ti OC 16GB", "shop": "PChome" },
+        "rtx-5070": { "price": 28980, "product": "MSI RTX 5070 VENTUS 2X OC", "shop": "PChome" },
+        "rtx-5070-ti": { "price": 47990, "product": "MSI RTX 5070 Ti SHADOW 3X OC", "shop": "PChome" },
+        "ryzen-7-9800x3d": { "price": 15000, "product": "AMD Ryzen 7 9800X3D", "shop": "PChome" },
+        "i7-14700": { "price": 10590, "product": "Intel Core i7-14700", "shop": "順發" },
+        "core-ultra-7-265k": { "price": 10000, "product": "Intel Core Ultra 7 265K", "shop": "PChome" }
+      }
+    }
+  ]
+}

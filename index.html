@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電腦零件每日價格</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --line: #e4e3df; --accent: #2f6fd6; --up: #c8402f; --down: #1f8a4c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --card: #20201e; --text: #ecebe7; --muted: #9a9993;
+      --line: #34332f; --accent: #6fa0ff; --up: #ff7a66; --down: #4cc27f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 16px 56px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 36px 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 680px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: 13px; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th.num { text-align: right; }
+  .price { font-weight: 700; }
+  .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
+  .small { font-size: 13px; color: var(--muted); }
+  .cat { font-size: 12px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .chart { padding: 14px 14px 8px; }
+  .chart h3 { font-size: 15px; margin: 0; }
+  .chart .meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 28px; }
+  .err { color: var(--up); }
+</style>
+</head>
+<body>
+<main>
+  <h1>電腦零件每日價格</h1>
+  <p class="sub" id="sub">讀取中…</p>
+
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>零件</th>
+          <th class="num">最新最低價</th>
+          <th class="num">比前一天</th>
+          <th class="num">比第一天</th>
+          <th class="num">追蹤期間最低</th>
+          <th>品項</th>
+          <th>店家</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <h2>價格走勢</h2>
+  <div class="grid" id="charts"></div>
+
+  <p class="note">價格為台灣主要通路（原價屋、欣亞、PChome、momo、Yahoo購物中心、順發）當天查到的主流品牌最低價，單位新台幣。資料檔：<a href="data/prices.json">data/prices.json</a>。</p>
+</main>
+
+<script>
+const nt = n => "NT$" + Math.round(n).toLocaleString("en-US");
+
+function diffCell(now, before) {
+  if (before == null || now == null) return '<td class="num flat">—</td>';
+  const d = now - before;
+  if (d === 0) return '<td class="num flat">持平</td>';
+  const pct = (d / before * 100).toFixed(1);
+  const cls = d > 0 ? "up" : "down";
+  const sign = d > 0 ? "+" : "−";
+  return `<td class="num ${cls}">${sign}${nt(Math.abs(d)).slice(3)}（${sign}${Math.abs(pct)}%）</td>`;
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function chartSVG(points) {
+  const W = 300, H = 140, L = 46, R = 8, T = 10, B = 22;
+  if (!points.length) return '<p class="small">還沒有資料</p>';
+  const ys = points.map(p => p.price);
+  let min = Math.min(...ys), max = Math.max(...ys);
+  if (min === max) { const pad = Math.max(1, min * 0.05); min -= pad; max += pad; }
+  else { const pad = (max - min) * 0.12; min -= pad; max += pad; }
+  const n = points.length;
+  const x = i => n === 1 ? (L + (W - R)) / 2 : L + i * (W - L - R) / (n - 1);
+  const y = v => T + (max - v) * (H - T - B) / (max - min);
+  const path = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.price).toFixed(1)}`).join(" ");
+  const ticks = [max, (max + min) / 2, min].map(v =>
+    `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>` +
+    `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v / 100) / 10}k</text>`).join("");
+  const labelIdx = n === 1 ? [0] : [0, n - 1];
+  const xlabels = labelIdx.map(i =>
+    `<text x="${x(i)}" y="${H - 4}" text-anchor="${n === 1 ? "middle" : i === 0 ? "start" : "end"}">${points[i].date.slice(5)}</text>`).join("");
+  const dots = points.map((p, i) =>
+    `<circle cx="${x(i)}" cy="${y(p.price)}" r="${n > 40 ? 1.5 : 3}" fill="var(--accent)"><title>${p.date}　${nt(p.price)}　${esc(p.shop)}</title></circle>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${ticks}<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>${dots}${xlabels}</svg>`;
+}
+
+async function load() {
+  const res = await fetch("data/prices.json?t=" + Date.now());
+  const db = await res.json();
+  const days = [...db.days].sort((a, b) => a.date.localeCompare(b.date));
+  const last = days[days.length - 1];
+  document.getElementById("sub").textContent =
+    `最新資料：${last ? last.date : "—"}　·　已記錄 ${days.length} 天`;
+
+  const rows = [], charts = [];
+  for (const part of db.parts) {
+    const series = days.filter(d => d.prices[part.id]).map(d => ({ date: d.date, ...d.prices[part.id] }));
+    const latest = series[series.length - 1];
+    const prev = series[series.length - 2];
+    const first = series[0];
+    const lowest = series.length ? series.reduce((a, b) => b.price < a.price ? b : a) : null;
+    rows.push(`<tr>
+      <td><div>${esc(part.name)}</div><div class="cat">${esc(part.category)}</div></td>
+      <td class="num price">${latest ? nt(latest.price) : "—"}</td>
+      ${diffCell(latest?.price, prev?.price)}
+      ${diffCell(latest?.price, series.length > 1 ? first.price : null)}
+      <td class="num">${lowest ? nt(lowest.price) + `<div class="small">${lowest.date}</div>` : "—"}</td>
+      <td class="small">${latest ? esc(latest.product) : ""}${latest && latest.date !== last.date ? `<div>（${latest.date} 的資料）</div>` : ""}</td>
+      <td>${latest ? esc(latest.shop) : ""}</td>
+    </tr>`);
+    charts.push(`<div class="card chart">
+      <div class="meta"><h3>${esc(part.name)}</h3><span class="price">${latest ? nt(latest.price) : ""}</span></div>
+      ${chartSVG(series)}
+    </div>`);
+  }
+  document.getElementById("rows").innerHTML = rows.join("");
+  document.getElementById("charts").innerHTML = charts.join("");
+}
+
+load().catch(e => {
+  document.getElementById("sub").innerHTML = '<span class="err">資料讀取失敗：' + esc(e.message) + "</span>";
+});
+</script>
+</body>
+</html>
