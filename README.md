@@ -8,20 +8,22 @@
 
 ## 每日資料格式
 
+每項零件列出各品牌（處理器則是各通路）當天查到的最低價，`add_day.py` 會算出平均價（`avg`）和最低價：
+
 ```json
 {
   "date": "2026-12-12",
   "prices": {
-    "ddr5-16gb":         {"price": 7884,  "product": "ADATA DDR5 16GB", "shop": "PChome"},
-    "ddr4-16gb":         {"price": 5696,  "product": "...", "shop": "..."},
-    "rtx-5060-ti-16gb":  {"price": 25590, "product": "...", "shop": "..."},
-    "rtx-5070":          {"price": 28980, "product": "...", "shop": "..."},
-    "rtx-5070-ti":       {"price": 47990, "product": "...", "shop": "..."},
-    "ryzen-7-9800x3d":   {"price": 15000, "product": "...", "shop": "..."},
-    "i7-14700":          {"price": 10590, "product": "...", "shop": "..."},
-    "core-ultra-7-265k": {"price": 10000, "product": "...", "shop": "..."}
+    "ddr5-16gb": {"brands": [
+      {"brand": "Kingston", "product": "Kingston DDR5-5600 16GB", "price": 7999, "shop": "PChome"},
+      {"brand": "ADATA",    "product": "ADATA DDR5-4000 16GB",    "price": 5999, "shop": "原價屋"}
+    ]},
+    "ryzen-7-9800x3d": {"brands": [
+      {"brand": "AMD", "product": "AMD Ryzen 7 9800X3D 盒裝", "price": 15000, "shop": "原價屋"}
+    ]}
   }
 }
 ```
 
+零件 id：ddr5-16gb、ddr4-16gb、rtx-5060-ti-16gb、rtx-5070、rtx-5070-ti、ryzen-7-9800x3d、i7-14700、core-ultra-7-265k。
 當天沒查到的零件可以省略。同一天重跑會取代那天的資料，不會重複。

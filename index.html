@@ -55,7 +55,18 @@
   .stat .v small { font-weight: 400; font-size: 12px; }
   .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
 
-  .chart { margin-top: 10px; }
+  .avgk { font-size: 12px; color: var(--muted); }
+  .rows { margin: 10px 0 0; border-top: 1px solid var(--line); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .row .l { min-width: 0; }
+  .row .b { font-size: 15px; font-weight: 600; }
+  .row .p { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  .row .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .row .r .s { font-size: 12px; color: var(--muted); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; color: var(--down); border: 1px solid var(--down); border-radius: 6px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
+  .rowsk { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .chartk { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .chart { margin-top: 2px; }
   .chart svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
   .chart svg text { fill: var(--muted); font-size: 12px; }
   .pick { font-size: 13px; color: var(--muted); min-height: 20px; margin-top: 2px; }
@@ -70,7 +81,7 @@
   <p class="sub" id="sub">讀取中…</p>
   <div class="tabs" id="tabs" role="toolbar" aria-label="分類"></div>
   <div id="groups"></div>
-  <p class="note">每天查台灣主要通路（原價屋、欣亞、PChome、momo、Yahoo購物中心、順發）的主流品牌最低價，單位新台幣。點走勢圖可看每天的價格。<a href="data/prices.json">原始資料</a></p>
+  <p class="note">每天查台灣主要通路（原價屋、欣亞、PChome、momo、Yahoo購物中心、順發）各品牌的最低價，大字是各品牌價格的平均，單位新台幣。記憶體只算 Kingston、Crucial、Corsair、G.Skill、ADATA；顯示卡只算 ASUS、MSI、GIGABYTE；處理器列的是各通路的盒裝價。點走勢圖可看每天的平均價。<a href="data/prices.json">原始資料</a></p>
 </main>
 
 <script>
@@ -126,7 +137,7 @@ function attachPicker(svg) {
     const cur = svg.querySelector(".cursor"), hl = svg.querySelector(".hl");
     cur.setAttribute("x1", px); cur.setAttribute("x2", px); cur.setAttribute("visibility", "visible");
     hl.setAttribute("cx", px); hl.setAttribute("cy", py); hl.setAttribute("visibility", "visible");
-    cap.textContent = `${md(p.date)}　${nt(p.price)}　${p.shop || ""}`;
+    cap.textContent = `${md(p.date)}　平均 ${nt(p.price)}　最低 ${nt(p.low)}（${p.shop || ""}）`;
   };
   svg.addEventListener("click", show);
   svg.addEventListener("touchstart", show, { passive: true });
@@ -142,19 +153,25 @@ function render(db, filter) {
     if (filter !== "全部" && filter !== cat) continue;
     const cards = [];
     for (const part of db.parts.filter(p => p.category === cat)) {
-      const s = days.filter(d => d.prices[part.id]).map(d => ({ date: d.date, ...d.prices[part.id] }));
+      const s = days.filter(d => d.prices[part.id]).map(d => { const e = d.prices[part.id]; return { date: d.date, ...e, low: e.price, price: e.avg ?? e.price }; });
       SERIES[part.id] = s;
       const now = s[s.length - 1], prev = s[s.length - 2], first = s[0];
-      const low = s.length ? s.reduce((a, b) => b.price < a.price ? b : a) : null;
+      const low = s.length ? s.reduce((a, b) => b.low < a.low ? b : a) : null;
+      const brands = now?.brands ?? (now ? [{ brand: "", product: now.product, price: now.low, shop: now.shop }] : []);
+      const sameBrand = new Set(brands.map(b => b.brand)).size <= 1;
       cards.push(`<section class="card">
         <div class="top"><span class="name">${esc(part.name)}</span><span class="price">${now ? nt(now.price) : "—"}</span></div>
-        <div class="where">${now ? `${esc(now.product)} · ${esc(now.shop)}${now.date !== last.date ? `（${md(now.date)} 的價格）` : ""}` : "還沒有價格"}</div>
+        <div class="where">${now ? `${brands.length === 1 ? `只查到 1 ${sameBrand ? "家通路" : "個品牌"}` : `${brands.length} ${sameBrand ? "家通路" : "個品牌"}的平均價`}${now.date !== last.date ? `（${md(now.date)} 的價格）` : ""}` : "還沒有價格"}</div>
         <div class="stats">
           <div class="stat"><div class="k">比前一天</div><div class="v">${change(now?.price, prev?.price)}</div></div>
           <div class="stat"><div class="k">比第一天</div><div class="v">${change(now?.price, s.length > 1 ? first.price : null)}</div></div>
-          <div class="stat"><div class="k">最低${low ? ` ${md(low.date)}` : ""}</div><div class="v">${low ? low.price.toLocaleString("en-US") : "—"}</div></div>
+          <div class="stat"><div class="k">最低${low ? ` ${md(low.date)}` : ""}</div><div class="v">${low ? low.low.toLocaleString("en-US") : "—"}</div></div>
         </div>
-        ${s.length ? `<div class="chart">${chartSVG(s, part.id)}<div class="pick"></div></div>` : ""}
+        ${brands.length ? `<div class="rowsk">${sameBrand ? "各通路價格" : "各品牌最低價"}</div><div class="rows">${brands.map((b, i) => `<div class="row">
+          <div class="l"><div class="b">${esc(sameBrand ? b.shop : b.brand)}${i === 0 && brands.length > 1 ? '<span class="tag">最低</span>' : ""}</div><div class="p">${esc(b.product)}</div></div>
+          <div class="r"><div>${nt(b.price)}</div>${sameBrand ? "" : `<div class="s">${esc(b.shop)}</div>`}</div>
+        </div>`).join("")}</div>` : ""}
+        ${s.length ? `<div class="chartk">平均價走勢</div><div class="chart">${chartSVG(s, part.id)}<div class="pick"></div></div>` : ""}
       </section>`);
     }
     out.push(`<div class="group">${esc(cat)}</div><div class="list">${cards.join("")}</div>`);
