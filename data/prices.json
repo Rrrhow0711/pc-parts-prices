@@ -711,6 +711,163 @@
           ]
         }
       }
+    },
+    {
+      "date": "2026-12-15",
+      "prices": {
+        "ddr5-16gb": {
+          "avg": 8250,
+          "price": 7999,
+          "product": "AD5U560016G-S DDR5-5600 16GB",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "AD5U560016G-S DDR5-5600 16GB",
+              "price": 7999,
+              "shop": "原價屋"
+            },
+            {
+              "brand": "Kingston",
+              "product": "FURY Beast DDR5-5600 16GB CL36",
+              "price": 8500,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "ddr4-16gb": {
+          "avg": 4839,
+          "price": 4179,
+          "product": "AD4U3200316G22-SGN",
+          "shop": "PChome",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "AD4U3200316G22-SGN",
+              "price": 4179,
+              "shop": "PChome"
+            },
+            {
+              "brand": "Crucial",
+              "product": "CT16G4DFRA32A",
+              "price": 4643,
+              "shop": "PChome"
+            },
+            {
+              "brand": "Kingston",
+              "product": "FURY Beast KF432C16BB1/16",
+              "price": 5696,
+              "shop": "PChome"
+            }
+          ]
+        },
+        "rtx-5060-ti-16gb": {
+          "avg": 27790,
+          "price": 25590,
+          "product": "Dual RTX 5060 Ti 16GB OC",
+          "shop": "PChome",
+          "brands": [
+            {
+              "brand": "ASUS",
+              "product": "Dual RTX 5060 Ti 16GB OC",
+              "price": 25590,
+              "shop": "PChome"
+            },
+            {
+              "brand": "MSI",
+              "product": "RTX 5060 Ti 16G VENTUS 2X OC PLUS",
+              "price": 29990,
+              "shop": "PChome"
+            }
+          ]
+        },
+        "rtx-5070": {
+          "avg": 31023,
+          "price": 29990,
+          "product": "Dual RTX 5070 12GB OC",
+          "shop": "PChome",
+          "brands": [
+            {
+              "brand": "ASUS",
+              "product": "Dual RTX 5070 12GB OC",
+              "price": 29990,
+              "shop": "PChome"
+            },
+            {
+              "brand": "MSI",
+              "product": "RTX 5070 12G SHADOW 2X OC",
+              "price": 30990,
+              "shop": "PChome"
+            },
+            {
+              "brand": "GIGABYTE",
+              "product": "RTX 5070 WINDFORCE OC SFF 12G",
+              "price": 32090,
+              "shop": "PChome"
+            }
+          ]
+        },
+        "ryzen-7-9800x3d": {
+          "avg": 15000,
+          "price": 15000,
+          "product": "Ryzen 7 9800X3D",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "AMD",
+              "product": "Ryzen 7 9800X3D",
+              "price": 15000,
+              "shop": "原價屋"
+            },
+            {
+              "brand": "AMD",
+              "product": "Ryzen 7 9800X3D",
+              "price": 15000,
+              "shop": "momo"
+            }
+          ]
+        },
+        "i7-14700": {
+          "avg": 11094,
+          "price": 9999,
+          "product": "Core i7-14700 盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "Intel",
+              "product": "Core i7-14700 盒裝",
+              "price": 9999,
+              "shop": "原價屋"
+            },
+            {
+              "brand": "Intel",
+              "product": "Core i7-14700 盒裝",
+              "price": 12190,
+              "shop": "PChome"
+            }
+          ]
+        },
+        "core-ultra-7-265k": {
+          "avg": 11490,
+          "price": 9990,
+          "product": "Core Ultra 7 265K",
+          "shop": "momo",
+          "brands": [
+            {
+              "brand": "Intel",
+              "product": "Core Ultra 7 265K",
+              "price": 9990,
+              "shop": "momo"
+            },
+            {
+              "brand": "Intel",
+              "product": "Core Ultra 7 265K 盒裝",
+              "price": 12990,
+              "shop": "Yahoo購物中心"
+            }
+          ]
+        }
+      }
     }
   ]
 }
