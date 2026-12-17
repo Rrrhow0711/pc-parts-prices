@@ -73,16 +73,41 @@
   .note { color: var(--muted); font-size: 13px; margin-top: 26px; }
   .note a { color: var(--accent); }
   .err { color: var(--up); }
+  .menu { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 6px 0 10px; margin: 0 0 4px; }
+  .menu select {
+    width: 100%; max-width: 360px; min-height: 44px; padding: 8px 40px 8px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 16px; font-weight: 600;
+    -webkit-appearance: none; appearance: none; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat;
+  }
+  .banner { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 0 0 14px; }
+  .row .r b { font-weight: 600; }
 </style>
 </head>
 <body>
 <main>
-  <p style="margin:0 0 6px;font-size:14px"><a href="flights/" style="color:var(--accent);text-decoration:none">機票價格 →</a></p>
-  <h1>電腦零件每日價格</h1>
-  <p class="sub" id="sub">讀取中…</p>
-  <div class="tabs" id="tabs" role="toolbar" aria-label="分類"></div>
-  <div id="groups"></div>
-  <p class="note">每天查台灣主要通路（原價屋、欣亞、PChome、momo、Yahoo購物中心、順發）各品牌的最低價，大字是各品牌價格的平均，單位新台幣。記憶體只算 Kingston、Crucial、Corsair、G.Skill、ADATA；顯示卡只算 ASUS、MSI、GIGABYTE；處理器列的是各通路的盒裝價。點走勢圖可看每天的平均價。<a href="data/prices.json">原始資料</a></p>
+  <nav class="menu">
+    <select id="view" aria-label="選擇要看的價格">
+      <option value="parts">電腦零件價格</option>
+      <option value="flights">機票：桃園—沖繩那霸</option>
+    </select>
+  </nav>
+  <section id="view-parts">
+    <h1>電腦零件每日價格</h1>
+    <p class="sub" id="sub">讀取中…</p>
+    <div class="tabs" id="tabs" role="toolbar" aria-label="分類"></div>
+    <div id="groups"></div>
+    <p class="note">每天查台灣主要通路（原價屋、欣亞、PChome、momo、Yahoo購物中心、順發）各品牌的最低價，大字是各品牌價格的平均，單位新台幣。記憶體只算 Kingston、Crucial、Corsair、G.Skill、ADATA；顯示卡只算 ASUS、MSI、GIGABYTE；處理器列的是各通路的盒裝價。點走勢圖可看每天的平均價。<a href="data/prices.json">原始資料</a></p>
+  </section>
+  <section id="view-flights" hidden>
+    <h1>機票比價：桃園—沖繩那霸</h1>
+    <p class="sub" id="f-sub">讀取中…</p>
+    <p class="banner" id="f-banner" hidden>還沒有正式資料，下面是<b>範例</b>，等 Muse 開始上傳就會換成真的比價。</p>
+    <div class="tabs" id="f-tabs" role="toolbar" aria-label="組別"></div>
+    <div id="f-groups"></div>
+    <p class="note">每天由 Muse 查詢後上傳。每張卡片是一組行程（組別、去回程日期和航班），大字是雙人含托運的最低總價。點走勢圖可看每次查詢的價格。資料在 <a href="https://github.com/Rrrhow0711/pc-parts-prices/tree/main/flights/data">flights/data</a>，一天一個檔案。</p>
+  </section>
 </main>
 
 <script>
@@ -178,7 +203,7 @@ function render(db, filter) {
     out.push(`<div class="group">${esc(cat)}</div><div class="list">${cards.join("")}</div>`);
   }
   document.getElementById("groups").innerHTML = out.join("");
-  document.querySelectorAll(".chart svg").forEach(attachPicker);
+  document.getElementById("groups").querySelectorAll(".chart svg").forEach(attachPicker);
 }
 
 async function load() {
@@ -199,6 +224,24 @@ async function load() {
 }
 
 load().catch(e => { document.getElementById("sub").innerHTML = '<span class="err">資料讀取失敗：' + esc(e.message) + "</span>"; });
+</script>
+<script src="flights/app.js"></script>
+<script>
+(function () {
+  const sel = document.getElementById("view");
+  const titles = { parts: "電腦零件每日價格", flights: "機票比價：桃園—沖繩那霸" };
+  function show() {
+    const v = location.hash === "#flights" ? "flights" : "parts";
+    sel.value = v;
+    document.getElementById("view-parts").hidden = v !== "parts";
+    document.getElementById("view-flights").hidden = v !== "flights";
+    document.title = titles[v];
+    if (v === "flights") window.FlightsView.show();
+  }
+  sel.addEventListener("change", () => { location.hash = sel.value === "flights" ? "flights" : ""; if (sel.value !== "flights") show(); });
+  window.addEventListener("hashchange", show);
+  show();
+})();
 </script>
 </body>
 </html>
