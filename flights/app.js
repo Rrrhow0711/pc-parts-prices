@@ -6,7 +6,6 @@
 (function () {
   const OWNER = "Rrrhow0711", REPO = "pc-parts-prices", DIR = "flights/data", MAX_FILES = 400, TREND_DAYS = 10;
   const DAY_RE = /^(\d{4}-\d{2}-\d{2})(-[A-Za-z0-9_-]+)?\.json$/;
-  const SAMPLE = ["2026-12-15", "2026-12-16", "2026-12-17"];
   const SHEET_ID = "1G2cj1hAyvK3eGN89RbgTIR42Ljzke9hebjEkgxr-omE", SHEET_TAB = "data";
   const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit`;
   const $ = id => document.getElementById(id);
@@ -144,12 +143,12 @@
     return `<section class="ftrip">${head}${sum}${table}${notesHTML}${trend}</section>`;
   }
 
+  // The old JSON files are listed in flights/data/index.json and read from this site itself,
+  // so the page doesn't depend on GitHub's API (which limits anonymous requests).
   async function listFiles() {
-    const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${DIR}?ref=main&t=${Date.now()}`);
-    if (res.status === 404) return [];
-    if (!res.ok) throw new Error("無法列出資料檔（HTTP " + res.status + "）");
-    return (await res.json()).filter(f => f.type === "file" && DAY_RE.test(f.name))
-      .map(f => ({ name: f.name, url: f.download_url || `${DIR}/${f.name}` }));
+    const res = await fetch(`${DIR}/index.json?t=${Date.now()}`);
+    if (!res.ok) throw new Error("讀不到舊資料清單（HTTP " + res.status + "）");
+    return (await res.json()).filter(n => DAY_RE.test(n)).map(n => ({ name: n, url: `${DIR}/${n}` }));
   }
 
   async function readFiles(files) {
@@ -243,27 +242,23 @@
   }
 
   async function load() {
+    let repoProblem = "";
     const [repoDays, sheet] = await Promise.all([
-      listFiles().then(readFiles).catch(() => []),
+      listFiles().then(readFiles).catch(e => { repoProblem = e.message; return []; }),
       readSheet()
     ]);
-    let days = mergeDays(repoDays, sheet.days);
+    const days = mergeDays(repoDays, sheet.days);
+    const notes = [];
+    if (sheet.problem) notes.push(esc(sheet.problem) + (repoDays.length ? "。下面先顯示之前存在 GitHub 的資料。" : "。") +
+      ` <a href="${SHEET_URL}" target="_blank" rel="noopener">打開試算表</a>`);
+    if (repoProblem) notes.push(esc(repoProblem) + "，所以沒有顯示 12/17 以前的資料。");
     const notice = $("f-sheet");
-    if (sheet.problem) {
-      notice.hidden = false;
-      notice.innerHTML = `${esc(sheet.problem)}。下面先顯示之前存在 GitHub 的資料。` +
-        ` <a href="${SHEET_URL}" target="_blank" rel="noopener">打開試算表</a>`;
-    } else notice.hidden = true;
-    let sample = false;
-    if (!days.length) {
-      sample = true;
-      days = await readFiles(SAMPLE.map(d => ({ name: d + ".json", url: `flights/sample/${d}.json` })));
-    }
-    $("f-banner").hidden = !sample;
+    notice.hidden = !notes.length;
+    notice.innerHTML = notes.join("<br>");
     const lastDate = days.length ? days[days.length - 1].date : "—";
-    $("f-sub").textContent = `${sample ? "範例 · " : ""}最新查詢 ${lastDate} · 已記錄 ${days.length} 天 · 金額為新台幣`;
+    $("f-sub").textContent = `最新查詢 ${lastDate} · 已記錄 ${days.length} 天 · 金額為新台幣`;
     const trips = buildTrips(days);
-    $("f-groups").innerHTML = trips.length ? trips.map(tripHTML).join("") : '<p class="sub">資料裡沒有可以顯示的行程。</p>';
+    $("f-groups").innerHTML = trips.length ? trips.map(tripHTML).join("") : '<p class="sub">還沒有可以顯示的機票資料。</p>';
   }
 
   let started = false;
