@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-16",
+  "route": "桃園—沖繩那霸",
+  "currency": "TWD",
+  "options": [
+    {
+      "group": "主查",
+      "depart_date": "2027-06-16",
+      "return_date": "2027-06-20",
+      "out_flight": "MM930",
+      "out_time": "18:05–20:50",
+      "ret_flight": "MM921",
+      "ret_time": "08:10–08:45",
+      "fare_2pax": 11180,
+      "out_bag_kg": 20,
+      "out_bag_mode": "加購",
+      "out_bag_fee_min": 930,
+      "out_bag_fee_max": 930,
+      "ret_bag_kg": 20,
+      "ret_bag_mode": "加購",
+      "ret_bag_fee_min": 930,
+      "ret_bag_fee_max": 930,
+      "total_min": 14900,
+      "total_max": 14900,
+      "diff_vs_base": -1924,
+      "note": "樂桃自家來回"
+    },
+    {
+      "group": "備選",
+      "depart_date": "2027-06-23",
+      "return_date": "2027-06-27",
+      "out_flight": "MM930",
+      "out_time": "18:05–20:50",
+      "ret_flight": "MM921",
+      "ret_time": "08:10–08:45",
+      "fare_2pax": 12580,
+      "out_bag_kg": 20,
+      "out_bag_mode": "加購",
+      "out_bag_fee_min": 930,
+      "out_bag_fee_max": 930,
+      "ret_bag_kg": 20,
+      "ret_bag_mode": "加購",
+      "ret_bag_fee_min": 930,
+      "ret_bag_fee_max": 930,
+      "total_min": 16300,
+      "total_max": 16300,
+      "diff_vs_base": -1886,
+      "note": "樂桃自家來回"
+    }
+  ]
+}

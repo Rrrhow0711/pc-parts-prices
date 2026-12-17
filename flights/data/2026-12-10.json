@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-10",
+  "route": "桃園—沖繩那霸",
+  "currency": "TWD",
+  "options": [
+    {
+      "group": "主查",
+      "depart_date": "2027-06-16",
+      "return_date": "2027-06-20",
+      "out_flight": "IT232",
+      "out_time": "18:30–20:50",
+      "ret_flight": "MM921",
+      "ret_time": "08:10–08:45",
+      "fare_2pax": 13348,
+      "out_bag_kg": 20,
+      "out_bag_mode": "加購",
+      "out_bag_fee_min": 1000,
+      "out_bag_fee_max": 1000,
+      "ret_bag_kg": 20,
+      "ret_bag_mode": "加購",
+      "ret_bag_fee_min": 738,
+      "ret_bag_fee_max": 930,
+      "total_min": 16824,
+      "total_max": 17208,
+      "diff_vs_base": 0,
+      "note": "基準；混合航空可能分開出票"
+    },
+    {
+      "group": "備選",
+      "depart_date": "2027-06-23",
+      "return_date": "2027-06-27",
+      "out_flight": "SL382",
+      "out_time": "16:00–18:20",
+      "ret_flight": "MM921",
+      "ret_time": "08:10–08:45",
+      "fare_2pax": 12813,
+      "out_bag_kg": 20,
+      "out_bag_mode": "加購",
+      "out_bag_fee_min": 1949,
+      "out_bag_fee_max": 1949,
+      "ret_bag_kg": 20,
+      "ret_bag_mode": "加購",
+      "ret_bag_fee_min": 738,
+      "ret_bag_fee_max": 930,
+      "total_min": 18187,
+      "total_max": 18571,
+      "diff_vs_base": 1,
+      "note": "基準；混合航空可能分開出票"
+    }
+  ]
+}
