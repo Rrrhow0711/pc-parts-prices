@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-17",
+  "currency": "TWD",
+  "flights": [
+    {
+      "from": "TPE",
+      "to": "NRT",
+      "depart": "2027-02-10",
+      "return": "2027-02-15",
+      "airline": "長榮航空",
+      "flight_no": "BR198",
+      "price": 12880,
+      "stops": 0,
+      "source": "範例"
+    },
+    {
+      "from": "TPE",
+      "to": "NRT",
+      "depart": "2027-02-10",
+      "return": "2027-02-15",
+      "airline": "中華航空",
+      "flight_no": "CI100",
+      "price": 12650,
+      "stops": 0,
+      "source": "範例"
+    },
+    {
+      "from": "TPE",
+      "to": "NRT",
+      "depart": "2027-02-10",
+      "return": "2027-02-15",
+      "airline": "樂桃航空",
+      "flight_no": "MM860",
+      "price": 7590,
+      "stops": 0,
+      "source": "範例"
+    },
+    {
+      "from": "TPE",
+      "to": "KIX",
+      "depart": "2027-03-05",
+      "airline": "台灣虎航",
+      "flight_no": "IT210",
+      "price": 4090,
+      "stops": 0,
+      "source": "範例"
+    },
+    {
+      "from": "TPE",
+      "to": "KIX",
+      "depart": "2027-03-05",
+      "airline": "樂桃航空",
+      "flight_no": "MM24",
+      "price": 3990,
+      "stops": 0,
+      "source": "範例"
+    }
+  ]
+}
