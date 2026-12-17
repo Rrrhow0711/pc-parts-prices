@@ -99,7 +99,7 @@
     const k = num(kg), parts = [];
     if (k != null) parts.push(`${k}kg`);
     const a = num(fmin), b = num(fmax), hasFee = mode !== "內含" && (a != null || b != null) && !(a === 0 && b === 0);
-    if (hasFee) parts.push(`${mode || "加購"} ${range(a, b)}`);
+    if (hasFee) parts.push(`${mode || "加購"} 每人 ${range(a, b)}`);
     else if (mode) parts.push(mode);
     return parts.length ? `${label} ${parts.join(" ")}` : "";
   }

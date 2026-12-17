@@ -50,9 +50,9 @@
 | ret_flight / ret_time | 回程航班 / 回程時間 |
 | fare_2pax | 票面價（雙人含稅） |
 | out_bag_kg / out_bag_mode | 去程托運公斤數 / 去程托運方式（內含 或 加購） |
-| out_bag_fee_min / out_bag_fee_max | 去程加購費最低 / 最高 |
+| out_bag_fee_min / out_bag_fee_max | 去程加購費最低 / 最高（每人） |
 | ret_bag_kg / ret_bag_mode | 回程托運公斤數 / 回程托運方式 |
-| ret_bag_fee_min / ret_bag_fee_max | 回程加購費最低 / 最高 |
+| ret_bag_fee_min / ret_bag_fee_max | 回程加購費最低 / 最高（每人） |
 | total_min / total_max | 雙人含托運總價最低 / 最高 |
 | diff_vs_base | 與基準價差額（比基準便宜填負數） |
 | note | 備註 |
