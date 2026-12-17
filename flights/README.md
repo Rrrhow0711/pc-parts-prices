@@ -4,10 +4,18 @@
 
 ## 資料放哪裡
 
-放在 `flights/data/`，檔名以查詢日期開頭：`YYYY-MM-DD.json`（Muse 的檔案），或 `YYYY-MM-DD-airlines.json`（各家航空的檔案）。
-同一天可以有好幾個檔案，網頁會把同一天的檔案合在一起；同一天同一家航空只顯示最便宜的組合。同一天重查就覆蓋自己那個檔案。網頁會自動讀這個資料夾裡所有日期檔。資料夾裡還沒有日期檔時，網頁顯示 `flights/sample/` 的範例。
+**從 2026-12-18 起：寫進 Google 試算表「沖繩機票」的工作表 `data`。**
+試算表：https://docs.google.com/spreadsheets/d/1G2cj1hAyvK3eGN89RbgTIR42Ljzke9hebjEkgxr-omE/edit
 
-## 每日檔案格式
+- 第一列是標題，不要改：`date, group, airline, source, depart_date, return_date, out_flight, out_time, ret_flight, ret_time, fare_2pax, out_bag_kg, out_bag_mode, out_bag_fee_min, out_bag_fee_max, ret_bag_kg, ret_bag_mode, ret_bag_fee_min, ret_bag_fee_max, total_min, total_max, diff_vs_base, note`
+- 一列是一個選項（某天、某組別、某家航空的一個去回組合）。每天查完，在最下面新增列，舊的列不要刪，網頁用它們畫走勢。
+- `date` 是查詢當天（台北時間），日期一律寫 `YYYY-MM-DD`。金額寫數字就好（可以有千分位逗號）。
+- 每一欄的內容要一致：數字欄只放數字、空著就留空，不要混寫文字，否則 Google 可能把那格讀成空白。說明請寫在 `note`。
+- 試算表要維持「知道連結的人可以檢視」，網頁才讀得到。
+
+之前的資料留在 `flights/data/YYYY-MM-DD*.json`，網頁會和試算表的資料合在一起顯示，同一天同一家航空只顯示最便宜的組合。試算表讀不到時，網頁上方會顯示提示，下面照樣顯示 GitHub 上的資料。欄位意思和下面的 JSON 格式相同。
+
+## 每日檔案格式（舊的 GitHub 檔案）
 
 ```json
 {

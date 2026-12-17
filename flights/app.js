@@ -1,12 +1,14 @@
 // 機票比價（桃園—沖繩那霸）
-// Reads every flights/data/YYYY-MM-DD*.json file. Files from the same query day are merged,
-// so a day can have Muse's file (YYYY-MM-DD.json) and an all-airlines file (YYYY-MM-DD-airlines.json).
+// Reads Muse's daily rows from the Google Sheet「沖繩機票」(tab "data", one row per option),
+// plus the older flights/data/YYYY-MM-DD*.json files kept in the repo. Rows from the same query day are merged.
 // Each trip (組別 + 去回程日期) gets one table, one row per airline (its cheapest option that day),
 // plus a table of each airline's total over the last days.
 (function () {
   const OWNER = "Rrrhow0711", REPO = "pc-parts-prices", DIR = "flights/data", MAX_FILES = 400, TREND_DAYS = 10;
   const DAY_RE = /^(\d{4}-\d{2}-\d{2})(-[A-Za-z0-9_-]+)?\.json$/;
   const SAMPLE = ["2026-12-15", "2026-12-16", "2026-12-17"];
+  const SHEET_ID = "1G2cj1hAyvK3eGN89RbgTIR42Ljzke9hebjEkgxr-omE", SHEET_TAB = "data";
+  const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit`;
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const WD = "日一二三四五六";
@@ -169,8 +171,89 @@
     return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
   }
 
+  // Minimal CSV parser (quoted fields, "" escapes, newlines inside quotes).
+  function parseCSV(text) {
+    const rows = []; let row = [], f = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+        else f += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(f); rows.push(row); row = []; f = "";
+      } else f += c;
+    }
+    if (f !== "" || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+
+  // Dates may come back as 2026-12-17, 2026/12/17 or 12/17/2026 depending on the sheet's format.
+  function isoDate(v) {
+    const t = String(v || "").trim();
+    let m = t.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+    if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+    m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (m) return `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+    return t;
+  }
+
+  const NUM_FIELDS = ["fare_2pax", "out_bag_kg", "out_bag_fee_min", "out_bag_fee_max", "ret_bag_kg",
+    "ret_bag_fee_min", "ret_bag_fee_max", "total_min", "total_max", "diff_vs_base"];
+
+  // Returns { days, problem }. problem is a short message when the sheet can't be read.
+  async function readSheet() {
+    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(SHEET_TAB)}&t=${Date.now()}`;
+    let text;
+    try {
+      const r = await fetch(url);
+      if (!r.ok) return { days: [], problem: `讀不到試算表（HTTP ${r.status}）` };
+      text = await r.text();
+    } catch {
+      return { days: [], problem: "讀不到試算表，可能還沒開放檢視" };
+    }
+    if (/^\s*</.test(text)) return { days: [], problem: "讀不到試算表，可能還沒開放檢視" };
+    const rows = parseCSV(text).filter(r => r.some(c => String(c).trim() !== ""));
+    if (!rows.length) return { days: [], problem: "試算表是空的" };
+    const head = rows[0].map(h => String(h).trim());
+    if (!head.includes("date") || !head.includes("group")) return { days: [], problem: "試算表第一列的標題不對（要有 date、group 等欄位）" };
+    const byDate = new Map();
+    for (const r of rows.slice(1)) {
+      const o = {};
+      head.forEach((h, i) => { if (h) o[h] = r[i] === undefined ? "" : String(r[i]).trim(); });
+      o.date = isoDate(o.date);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date)) continue;
+      o.depart_date = isoDate(o.depart_date); o.return_date = isoDate(o.return_date);
+      for (const k of NUM_FIELDS) { const v = num(o[k]); o[k] = v; }
+      if (!byDate.has(o.date)) byDate.set(o.date, { date: o.date, options: [] });
+      byDate.get(o.date).options.push(o);
+    }
+    return { days: [...byDate.values()], problem: byDate.size ? "" : "試算表還沒有資料" };
+  }
+
+  function mergeDays(...lists) {
+    const byDate = new Map();
+    for (const d of lists.flat()) {
+      if (!byDate.has(d.date)) byDate.set(d.date, { date: d.date, options: [] });
+      byDate.get(d.date).options.push(...d.options);
+    }
+    return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+  }
+
   async function load() {
-    let days = await readFiles(await listFiles());
+    const [repoDays, sheet] = await Promise.all([
+      listFiles().then(readFiles).catch(() => []),
+      readSheet()
+    ]);
+    let days = mergeDays(repoDays, sheet.days);
+    const notice = $("f-sheet");
+    if (sheet.problem) {
+      notice.hidden = false;
+      notice.innerHTML = `${esc(sheet.problem)}。下面先顯示之前存在 GitHub 的資料。` +
+        ` <a href="${SHEET_URL}" target="_blank" rel="noopener">打開試算表</a>`;
+    } else notice.hidden = true;
     let sample = false;
     if (!days.length) {
       sample = true;
