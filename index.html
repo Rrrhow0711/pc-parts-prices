@@ -83,6 +83,11 @@
   }
   .banner { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 0 0 14px; }
   .row .r b { font-weight: 600; }
+  .opt { border-bottom: 1px solid var(--line); }
+  .opt .row { border-bottom: 0; }
+  .memo { font-size: 12px; color: var(--muted); margin: -4px 0 8px; }
+  .memo summary { cursor: pointer; width: max-content; }
+  .memo p { margin: 4px 0 0; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -106,7 +111,7 @@
     <p class="banner" id="f-banner" hidden>還沒有正式資料，下面是<b>範例</b>，等 Muse 開始上傳就會換成真的比價。</p>
     <div class="tabs" id="f-tabs" role="toolbar" aria-label="組別"></div>
     <div id="f-groups"></div>
-    <p class="note">每天由 Muse 查詢後上傳。每張卡片是一組行程（組別、去回程日期和航班），大字是雙人含托運的最低總價。點走勢圖可看每次查詢的價格。資料在 <a href="https://github.com/Rrrhow0711/pc-parts-prices/tree/main/flights/data">flights/data</a>，一天一個檔案。</p>
+    <p class="note">每天由 Muse 查詢後上傳。每張卡片是一組日期（主查、備選），大字是最新一次查到最便宜的雙人含托運總價，走勢圖是每天最便宜的價格（不論哪個航班）。下面列出最新一次查到的所有選擇，點「備註」看細節。資料在 <a href="https://github.com/Rrrhow0711/pc-parts-prices/tree/main/flights/data">flights/data</a>，一天一個檔案。</p>
   </section>
 </main>
 

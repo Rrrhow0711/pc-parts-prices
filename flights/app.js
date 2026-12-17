@@ -62,78 +62,86 @@
       const cur = svg.querySelector(".cursor"), hl = svg.querySelector(".hl");
       cur.setAttribute("x1", px); cur.setAttribute("x2", px); cur.setAttribute("visibility", "visible");
       hl.setAttribute("cx", px); hl.setAttribute("cy", py); hl.setAttribute("visibility", "visible");
-      cap.textContent = `${md(p.date)} 查詢　雙人含托運最低 ${nt(p.price)}`;
+      cap.textContent = `${md(p.date)} 查詢　最低 ${nt(p.price)}（${flightsOf(p.best)}）`;
     };
     svg.addEventListener("click", show);
     svg.addEventListener("touchstart", show, { passive: true });
     svg.addEventListener("touchmove", show, { passive: true });
   }
 
-  // One option = 組別 + 去回程日期 + 去回程航班; follow it across query days.
-  function buildOptions(days) {
+  // One card per 組別 + 去回程日期. Its trend is the cheapest total on each query day,
+  // whichever flights that was; the list shows every option from the latest query.
+  function buildTrips(days) {
     const map = new Map();
     for (const day of days) {
       for (const o of day.options || []) {
         const fare = num(o.fare_2pax), tmin = num(o.total_min) ?? fare;
         if (!o.depart_date || tmin == null) continue;
         const group = o.group || "主查";
-        const key = [group, o.depart_date, o.return_date || "", o.out_flight || "", o.ret_flight || ""].join("|");
-        if (!map.has(key)) map.set(key, { key, group, depart: o.depart_date, ret: o.return_date || "", outF: o.out_flight || "", retF: o.ret_flight || "", byDay: new Map() });
-        map.get(key).byDay.set(day.date, { ...o, date: day.date, price: tmin });
+        const key = [group, o.depart_date, o.return_date || ""].join("|");
+        if (!map.has(key)) map.set(key, { key, group, depart: o.depart_date, ret: o.return_date || "", byDay: new Map() });
+        const t = map.get(key);
+        if (!t.byDay.has(day.date)) t.byDay.set(day.date, []);
+        t.byDay.get(day.date).push({ ...o, date: day.date, price: tmin });
       }
     }
     const order = g => g === "主查" ? 0 : g === "備選" ? 1 : 2;
-    return [...map.values()].map(x => {
-      x.series = [...x.byDay.keys()].sort().map(d => x.byDay.get(d));
-      return x;
-    }).sort((a, b) => order(a.group) - order(b.group) || a.group.localeCompare(b.group) ||
-      a.series[a.series.length - 1].price - b.series[b.series.length - 1].price);
+    return [...map.values()].map(t => {
+      t.series = [...t.byDay.keys()].sort().map(date => {
+        const opts = t.byDay.get(date).sort((x, y) => x.price - y.price);
+        return { date, opts, price: opts[0].price, best: opts[0] };
+      });
+      return t;
+    }).sort((x, y) => order(x.group) - order(y.group) || x.group.localeCompare(y.group) || x.depart.localeCompare(y.depart));
   }
 
-  function bagText(kg, mode, fmin, fmax) {
+  function bagText(label, kg, mode, fmin, fmax) {
     const k = num(kg), parts = [];
     if (k != null) parts.push(`${k}kg`);
-    const a = num(fmin), b = num(fmax), hasFee = mode !== "內含" && (a != null || b != null);
+    const a = num(fmin), b = num(fmax), hasFee = mode !== "內含" && (a != null || b != null) && !(a === 0 && b === 0);
     if (hasFee) parts.push(`${mode || "加購"} ${range(a, b)}`);
     else if (mode) parts.push(mode);
-    return parts.join(" · ") || "—";
+    return parts.length ? `${label} ${parts.join(" ")}` : "";
   }
+  const flightsOf = o => `${o.out_flight || "—"} → ${o.ret_flight || "—"}`;
 
-  function render(opts, lastDate, filter) {
-    const groups = [...new Set(opts.map(o => o.group))];
-    const out = [];
-    for (const g of groups) {
-      if (filter !== "全部" && filter !== g) continue;
-      const cards = opts.filter(o => o.group === g).map(o => {
-        const id = "f" + Math.abs([...o.key].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7));
-        const s = o.series; SERIES[id] = s;
-        const now = s[s.length - 1], prev = s[s.length - 2];
-        const low = s.reduce((a, b) => b.price < a.price ? b : a);
-        const title = o.ret ? `${md(o.depart)} 去 · ${md(o.ret)} 回` : `${md(o.depart)} 去`;
-        const row = (k, v) => `<div class="row"><div class="l"><div class="p">${k}</div></div><div class="r">${v}</div></div>`;
-        return `<section class="card">
-          <div class="top"><span class="name">${esc(title)}</span><span class="price">${nt(now.price)}</span></div>
-          <div class="where">雙人含托運最低${num(now.total_max) != null && num(now.total_max) !== now.price ? `，最高 ${nt(num(now.total_max))}` : ""}${now.date !== lastDate ? `（${md(now.date)} 查詢）` : ""}</div>
-          <div class="stats">
-            <div class="stat"><div class="k">比前一次</div><div class="v">${change(now.price, prev?.price)}</div></div>
-            <div class="stat"><div class="k">與基準價差額</div><div class="v">${diffText(num(now.diff_vs_base))}</div></div>
-            <div class="stat"><div class="k">最低 ${md(low.date)}</div><div class="v">${Math.round(low.price).toLocaleString("en-US")}</div></div>
+  function render(trips, lastDate) {
+    const cards = trips.map(t => {
+      const id = "f" + Math.abs([...t.key].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7));
+      const s = t.series; SERIES[id] = s;
+      const now = s[s.length - 1], prev = s[s.length - 2];
+      const low = s.reduce((a, b) => b.price < a.price ? b : a);
+      const best = now.best;
+      const title = `${t.group} · ${md(t.depart)} 去${t.ret ? ` · ${md(t.ret)} 回` : ""}`;
+      const rows = now.opts.map((o, i) => {
+        const detail = [`票面 ${nt(num(o.fare_2pax))}`,
+          bagText("去程", o.out_bag_kg, o.out_bag_mode, o.out_bag_fee_min, o.out_bag_fee_max),
+          bagText("回程", o.ret_bag_kg, o.ret_bag_mode, o.ret_bag_fee_min, o.ret_bag_fee_max)].filter(Boolean).join(" · ");
+        const tmax = num(o.total_max);
+        return `<div class="opt">
+          <div class="row">
+            <div class="l"><div class="b">${esc(flightsOf(o))}${i === 0 && now.opts.length > 1 ? '<span class="tag">最便宜</span>' : ""}</div>
+              <div class="p">去 ${esc(o.out_time || "—")} · 回 ${esc(o.ret_time || "—")}</div>
+              <div class="p">${esc(detail)}</div></div>
+            <div class="r"><div>${nt(o.price)}</div>${tmax != null && tmax !== o.price ? `<div class="s">最高 ${nt(tmax)}</div>` : ""}<div class="s">基準 ${diffText(num(o.diff_vs_base))}</div></div>
           </div>
-          <div class="rows">
-            ${row("去程", `<b>${esc(now.out_flight || "—")}</b> <span class="s">${esc(now.out_time || "")}</span>`)}
-            ${row("回程", `<b>${esc(now.ret_flight || "—")}</b> <span class="s">${esc(now.ret_time || "")}</span>`)}
-            ${row("票面價（雙人含稅）", nt(num(now.fare_2pax)))}
-            ${row("去程托運", esc(bagText(now.out_bag_kg, now.out_bag_mode, now.out_bag_fee_min, now.out_bag_fee_max)))}
-            ${row("回程托運", esc(bagText(now.ret_bag_kg, now.ret_bag_mode, now.ret_bag_fee_min, now.ret_bag_fee_max)))}
-            ${now.note ? row("備註", `<span class="s">${esc(now.note)}</span>`) : ""}
-          </div>
-          <div class="chartk">雙人含托運最低價走勢</div><div class="chart">${chartSVG(s, id)}<div class="pick"></div></div>
-        </section>`;
-      });
-      out.push(`<div class="group">${esc(g)}</div><div class="list">${cards.join("")}</div>`);
-    }
+          ${o.note ? `<details class="memo"><summary>備註</summary><p>${esc(o.note)}</p></details>` : ""}
+        </div>`;
+      }).join("");
+      return `<section class="card">
+        <div class="top"><span class="name">${esc(title)}</span><span class="price">${nt(now.price)}</span></div>
+        <div class="where">雙人含托運最低 · ${esc(flightsOf(best))}${now.date !== lastDate ? `（${md(now.date)} 查詢）` : ""}</div>
+        <div class="stats">
+          <div class="stat"><div class="k">比前一天</div><div class="v">${change(now.price, prev?.price)}</div></div>
+          <div class="stat"><div class="k">與基準價差額</div><div class="v">${diffText(num(best.diff_vs_base))}</div></div>
+          <div class="stat"><div class="k">最低 ${md(low.date)}</div><div class="v">${Math.round(low.price).toLocaleString("en-US")}</div></div>
+        </div>
+        <div class="chartk">每天最便宜的價格</div><div class="chart">${chartSVG(s, id)}<div class="pick"></div></div>
+        <div class="rowsk">${md(now.date)} 查到的 ${now.opts.length} 個選擇（雙人含托運）</div><div class="rows">${rows}</div>
+      </section>`;
+    });
     const box = $("f-groups");
-    box.innerHTML = out.join("") || '<p class="sub">這天的檔案裡沒有可以顯示的行程。</p>';
+    box.innerHTML = cards.length ? `<div class="list">${cards.join("")}</div>` : '<p class="sub">資料裡沒有可以顯示的行程。</p>';
     box.querySelectorAll(".chart svg").forEach(attachPicker);
   }
 
@@ -170,16 +178,8 @@
     $("f-banner").hidden = !sample;
     const lastDate = days.length ? days[days.length - 1].date : "—";
     $("f-sub").textContent = `${sample ? "範例 · " : ""}最新查詢：${lastDate} · 已記錄 ${days.length} 天`;
-    const opts = buildOptions(days);
-    const tabs = ["全部", ...new Set(opts.map(o => o.group))];
-    const bar = $("f-tabs");
-    bar.innerHTML = tabs.map((t, i) => `<button class="tab" type="button" aria-pressed="${i === 0}">${esc(t)}</button>`).join("");
-    bar.addEventListener("click", e => {
-      const b = e.target.closest(".tab"); if (!b) return;
-      bar.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-pressed", x === b));
-      render(opts, lastDate, b.textContent);
-    });
-    render(opts, lastDate, "全部");
+    $("f-tabs").hidden = true;
+    render(buildTrips(days), lastDate);
   }
 
   let started = false;
