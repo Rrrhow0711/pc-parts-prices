@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "route": "桃園—沖繩那霸",
+  "currency": "TWD",
+  "options": [
+    {
+      "group": "主查",
+      "depart_date": "2027-06-16",
+      "return_date": "2027-06-20",
+      "out_flight": "IT232",
+      "out_time": "18:30–20:50",
+      "ret_flight": "MM921",
+      "ret_time": "08:10–08:45",
+      "fare_2pax": 14170,
+      "out_bag_kg": 20,
+      "out_bag_mode": "加購",
+      "out_bag_fee_min": 1000,
+      "out_bag_fee_max": 1050,
+      "ret_bag_kg": 20,
+      "ret_bag_mode": "加購",
+      "ret_bag_fee_min": 737,
+      "ret_bag_fee_max": 930,
+      "total_min": 17644,
+      "total_max": 18130,
+      "diff_vs_base": 820,
+      "note": "Google Flights（TWD）查詢；Duffel 不可用、Agoda 背景排程略過。去程虎航 20kg 依 2027/3/28 起費率 NT$1,000、旺季 NT$1,050 估算；回程樂桃 ¥3,600 以 ¥1＝NT$0.2048 換算約 NT$737，或台幣計價 NT$930。分開出票，行李幣別與管道訂票頁再確認。"
+    },
+    {
+      "group": "備選",
+      "depart_date": "2027-06-23",
+      "return_date": "2027-06-27",
+      "out_flight": "SL382",
+      "out_time": "16:00–18:20",
+      "ret_flight": "MM921",
+      "ret_time": "08:10–08:45",
+      "fare_2pax": 12808,
+      "out_bag_kg": 20,
+      "out_bag_mode": "加購",
+      "out_bag_fee_min": 1942,
+      "out_bag_fee_max": 1942,
+      "ret_bag_kg": 20,
+      "ret_bag_mode": "加購",
+      "ret_bag_fee_min": 737,
+      "ret_bag_fee_max": 930,
+      "total_min": 18166,
+      "total_max": 18552,
+      "diff_vs_base": -20,
+      "note": "Google Flights（TWD）查詢；Duffel 不可用、Agoda 背景排程略過。去程泰獅航 20kg ฿2,000 以 ฿1＝NT$0.9711 換算約 NT$1,942；回程樂桃 ¥3,600 以 ¥1＝NT$0.2048 換算約 NT$737，或台幣計價 NT$930。分開出票，行李幣別與管道訂票頁再確認。"
+    }
+  ]
+}
