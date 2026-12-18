@@ -1,18 +1,16 @@
 # Hao’s Room｜像素工作室與每日比價
 
-GitHub Pages 從 `main` 分支根目錄發佈。首頁為 `index.html`，場景、互動腳本、字型及授權檔放在 `room/`。無需建置步驟。
+主站已移到 [rrrhow0711.github.io](https://github.com/Rrrhow0711/rrrhow0711.github.io)。原有首頁與比價書籤會自動導向新網址。此儲存庫繼續提供價格資料，請保留從 main 根目錄發佈的 GitHub Pages。
 
-- [像素房間](https://rrrhow0711.github.io/pc-parts-prices/)
-- [電腦零件比價](https://rrrhow0711.github.io/pc-parts-prices/prices.html)
-- [機票比價](https://rrrhow0711.github.io/pc-parts-prices/prices.html#flights) · [機票資料更新說明](flights/README.md)
-
-原有的 `/#flights`、`/flights/` 及 `/#parts` 書籤會導向對應比價頁。兩個比價畫面共用 `prices.html`，可由頂部下拉選單切換。
+- [像素房間](https://rrrhow0711.github.io/)
+- [電腦零件比價](https://rrrhow0711.github.io/parts/)
+- [機票比價](https://rrrhow0711.github.io/flights/) · [機票資料更新說明](flights/README.md)
 
 ## 電腦零件每日價格
 
 每天記錄 8 項電腦零件在台灣主要通路的主流品牌最低價，網頁顯示最新價格和價格走勢。
 
-- 網頁：`prices.html`
+- 網頁由主站的 `parts/` 提供，繼續讀取這裡的資料。
 - 資料：`data/prices.json`
 - 每日新增：把當天價格寫成 JSON，執行 `python3 scripts/add_day.py today.json`，再 commit 推上 `main`
 

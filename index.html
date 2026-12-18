@@ -6,15 +6,13 @@
 <meta name="theme-color" content="#1b1934">
 <title>Hao's Room｜冠豪的像素工作室</title>
 <meta name="description" content="摸摸三花貓、打開 Hao OS，探索冠豪的 IT 作品、維運筆記、機票與電腦零件比價。">
+<link rel="canonical" href="https://rrrhow0711.github.io/">
 <script>
-  // Bookmarks made before the room became the homepage.
-  function openPriceBookmark() {
-    if (location.hash === '#flights' || location.hash === '#parts') {
-      location.replace('prices.html' + location.search + location.hash)
-    }
-  }
-  openPriceBookmark()
-  window.addEventListener('hashchange', openPriceBookmark)
+  // Preserve the original room links, project links, and price bookmarks.
+  const hash = location.hash
+  const routes = {'#work':'/portfolio/', '#notes':'/notes/', '#parts':'/parts/', '#flights':'/flights/'}
+  const target = routes[hash] || (hash.startsWith('#work/') ? '/portfolio/' : '/')
+  location.replace(target + location.search + (routes[hash] ? '' : hash))
 </script>
 <link rel="icon" href="room/cat.svg">
 <link rel="preload" as="font" type="font/woff2" href="room/pixel.woff2" crossorigin>

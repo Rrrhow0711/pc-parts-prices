@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
 <title>電腦零件每日價格</title>
+<script>
+  location.replace((location.hash === '#flights' ? '/flights/' : '/parts/') + location.search)
+</script>
 <link rel="icon" href="room/cat.svg">
 <style>
   :root {
@@ -122,7 +125,7 @@
 <body>
 <main>
   <nav class="menu" aria-label="首頁與比價工具">
-    <a class="home-link" href="./"><img width="24" height="18" src="room/cat.svg" alt="">回首頁</a>
+    <a class="home-link" href="/"><img width="24" height="18" src="room/cat.svg" alt="">回首頁</a>
     <select id="view" aria-label="選擇要看的價格">
       <option value="parts">電腦零件價格</option>
       <option value="flights">機票：桃園—沖繩那霸</option>
