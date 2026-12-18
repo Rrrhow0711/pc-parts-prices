@@ -1,6 +1,6 @@
 # 機票比價：桃園—沖繩那霸
 
-網頁：https://rrrhow0711.github.io/pc-parts-prices/#flights（首頁上方選單切換「電腦零件價格」和「機票」）
+網頁：https://rrrhow0711.github.io/pc-parts-prices/prices.html#flights（比價頁上方選單切換「電腦零件價格」和「機票」）
 
 ## 資料放哪裡
 
