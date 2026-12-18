@@ -1140,6 +1140,111 @@
           ]
         }
       }
+    },
+    {
+      "date": "2026-12-18",
+      "prices": {
+        "ddr5-16gb": {
+          "avg": 8250,
+          "price": 7999,
+          "product": "AD5U560016G-S DDR5-5600 16GB",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "AD5U560016G-S DDR5-5600 16GB",
+              "price": 7999,
+              "shop": "原價屋"
+            },
+            {
+              "brand": "Kingston",
+              "product": "FURY Beast DDR5-5600 16GB",
+              "price": 8500,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "ddr4-16gb": {
+          "avg": 4662,
+          "price": 4088,
+          "product": "Crucial Pro DDR4-3200 16GB",
+          "shop": "PChome",
+          "brands": [
+            {
+              "brand": "Crucial",
+              "product": "Crucial Pro DDR4-3200 16GB",
+              "price": 4088,
+              "shop": "PChome"
+            },
+            {
+              "brand": "ADATA",
+              "product": "AD4U3200316G22-SGN DDR4-3200 16GB",
+              "price": 4399,
+              "shop": "PChome"
+            },
+            {
+              "brand": "Kingston",
+              "product": "KCP432NS8/16 DDR4-3200 16GB",
+              "price": 5499,
+              "shop": "PChome"
+            }
+          ]
+        },
+        "rtx-5070": {
+          "avg": 31023,
+          "price": 29990,
+          "product": "Dual GeForce RTX 5070 12GB OC",
+          "shop": "PChome",
+          "brands": [
+            {
+              "brand": "ASUS",
+              "product": "Dual GeForce RTX 5070 12GB OC",
+              "price": 29990,
+              "shop": "PChome"
+            },
+            {
+              "brand": "MSI",
+              "product": "GeForce RTX 5070 12G SHADOW 2X OC",
+              "price": 30990,
+              "shop": "PChome"
+            },
+            {
+              "brand": "GIGABYTE",
+              "product": "GeForce RTX 5070 WINDFORCE OC SFF 12G",
+              "price": 32090,
+              "shop": "PChome"
+            }
+          ]
+        },
+        "ryzen-7-9800x3d": {
+          "avg": 14950,
+          "price": 14950,
+          "product": "Ryzen 7 9800X3D 盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "AMD",
+              "product": "Ryzen 7 9800X3D 盒裝",
+              "price": 14950,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "i7-14700": {
+          "avg": 9999,
+          "price": 9999,
+          "product": "Core i7-14700 盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "Intel",
+              "product": "Core i7-14700 盒裝",
+              "price": 9999,
+              "shop": "原價屋"
+            }
+          ]
+        }
+      }
     }
   ]
 }
