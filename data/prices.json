@@ -1326,6 +1326,87 @@
           ]
         }
       }
+    },
+    {
+      "date": "2026-12-20",
+      "prices": {
+        "ddr5-16gb": {
+          "avg": 8250,
+          "price": 7999,
+          "product": "AD5U560016G-S DDR5-5600 16GB",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "AD5U560016G-S DDR5-5600 16GB",
+              "price": 7999,
+              "shop": "原價屋"
+            },
+            {
+              "brand": "Kingston",
+              "product": "FURY Beast 16GB DDR5-5600 CL36",
+              "price": 8500,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "ddr4-16gb": {
+          "avg": 4599,
+          "price": 4599,
+          "product": "AD4U3200316G22-SGN DDR4-3200 16GB",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "AD4U3200316G22-SGN DDR4-3200 16GB",
+              "price": 4599,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "ryzen-7-9800x3d": {
+          "avg": 14950,
+          "price": 14950,
+          "product": "Ryzen 7 9800X3D 盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "AMD",
+              "product": "Ryzen 7 9800X3D 盒裝",
+              "price": 14950,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "i7-14700": {
+          "avg": 9999,
+          "price": 9999,
+          "product": "Core i7-14700 盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "Intel",
+              "product": "Core i7-14700 盒裝",
+              "price": 9999,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "core-ultra-7-265k": {
+          "avg": 12990,
+          "price": 12990,
+          "product": "Core Ultra 7 265K 盒裝",
+          "shop": "Yahoo購物中心",
+          "brands": [
+            {
+              "brand": "Intel",
+              "product": "Core Ultra 7 265K 盒裝",
+              "price": 12990,
+              "shop": "Yahoo購物中心"
+            }
+          ]
+        }
+      }
     }
   ]
 }
