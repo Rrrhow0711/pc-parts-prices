@@ -1661,6 +1661,127 @@
           ]
         }
       }
+    },
+    {
+      "date": "2026-12-23",
+      "prices": {
+        "ddr5-16gb": {
+          "avg": 8250,
+          "price": 7999,
+          "product": "威剛 AD5U560016G-S DDR5-5600 16GB",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "威剛 AD5U560016G-S DDR5-5600 16GB",
+              "price": 7999,
+              "shop": "原價屋"
+            },
+            {
+              "brand": "Kingston",
+              "product": "FURY Beast DDR5-5600 16GB CL36",
+              "price": 8500,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "ddr4-16gb": {
+          "avg": 4599,
+          "price": 4599,
+          "product": "威剛 AD4U3200316G22-SGN DDR4-3200 16GB",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "威剛 AD4U3200316G22-SGN DDR4-3200 16GB",
+              "price": 4599,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "rtx-5060-ti-16gb": {
+          "avg": 28290,
+          "price": 27590,
+          "product": "PRIME GeForce RTX 5060 Ti 16GB OC",
+          "shop": "momo",
+          "brands": [
+            {
+              "brand": "ASUS",
+              "product": "PRIME GeForce RTX 5060 Ti 16GB OC",
+              "price": 27590,
+              "shop": "momo"
+            },
+            {
+              "brand": "MSI",
+              "product": "GeForce RTX 5060 Ti 16G SHADOW 2X OC PLUS",
+              "price": 28990,
+              "shop": "momo"
+            }
+          ]
+        },
+        "rtx-5070": {
+          "avg": 33040,
+          "price": 30990,
+          "product": "GeForce RTX 5070 12G SHADOW 2X OC",
+          "shop": "momo",
+          "brands": [
+            {
+              "brand": "MSI",
+              "product": "GeForce RTX 5070 12G SHADOW 2X OC",
+              "price": 30990,
+              "shop": "momo"
+            },
+            {
+              "brand": "GIGABYTE",
+              "product": "GeForce RTX 5070 GAMING OC 12G",
+              "price": 35090,
+              "shop": "Yahoo購物中心"
+            }
+          ]
+        },
+        "ryzen-7-9800x3d": {
+          "avg": 14950,
+          "price": 14950,
+          "product": "Ryzen 7 9800X3D 代理盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "AMD",
+              "product": "Ryzen 7 9800X3D 代理盒裝",
+              "price": 14950,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "i7-14700": {
+          "avg": 9999,
+          "price": 9999,
+          "product": "Core i7-14700 代理盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "Intel",
+              "product": "Core i7-14700 代理盒裝",
+              "price": 9999,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "core-ultra-7-265k": {
+          "avg": 12990,
+          "price": 12990,
+          "product": "Core Ultra 7 265K 盒裝",
+          "shop": "Yahoo購物中心",
+          "brands": [
+            {
+              "brand": "Intel",
+              "product": "Core Ultra 7 265K 盒裝",
+              "price": 12990,
+              "shop": "Yahoo購物中心"
+            }
+          ]
+        }
+      }
     }
   ]
 }
