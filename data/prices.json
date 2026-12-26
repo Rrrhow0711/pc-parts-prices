@@ -2024,6 +2024,127 @@
           ]
         }
       }
+    },
+    {
+      "date": "2026-12-26",
+      "prices": {
+        "ddr5-16gb": {
+          "avg": 8250,
+          "price": 7999,
+          "product": "AD5U560016G-S",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "AD5U560016G-S",
+              "price": 7999,
+              "shop": "原價屋"
+            },
+            {
+              "brand": "Kingston",
+              "product": "FURY Beast DDR5-5600 16GB",
+              "price": 8500,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "ddr4-16gb": {
+          "avg": 4599,
+          "price": 4599,
+          "product": "AD4U3200316G22-SGN",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "AD4U3200316G22-SGN",
+              "price": 4599,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "rtx-5060-ti-16gb": {
+          "avg": 27790,
+          "price": 25590,
+          "product": "DUAL-RTX5060TI-O16G",
+          "shop": "欣亞",
+          "brands": [
+            {
+              "brand": "ASUS",
+              "product": "DUAL-RTX5060TI-O16G",
+              "price": 25590,
+              "shop": "欣亞"
+            },
+            {
+              "brand": "MSI",
+              "product": "RTX 5060 Ti 16G VENTUS 2X OC PLUS",
+              "price": 29990,
+              "shop": "PChome"
+            }
+          ]
+        },
+        "rtx-5070": {
+          "avg": 31540,
+          "price": 30990,
+          "product": "RTX 5070 12G SHADOW 2X OC",
+          "shop": "PChome",
+          "brands": [
+            {
+              "brand": "MSI",
+              "product": "RTX 5070 12G SHADOW 2X OC",
+              "price": 30990,
+              "shop": "PChome"
+            },
+            {
+              "brand": "GIGABYTE",
+              "product": "RTX 5070 WINDFORCE OC SFF 12G",
+              "price": 32090,
+              "shop": "PChome"
+            }
+          ]
+        },
+        "ryzen-7-9800x3d": {
+          "avg": 14950,
+          "price": 14950,
+          "product": "Ryzen 7 9800X3D 盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "AMD",
+              "product": "Ryzen 7 9800X3D 盒裝",
+              "price": 14950,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "i7-14700": {
+          "avg": 9999,
+          "price": 9999,
+          "product": "Core i7-14700 盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "Intel",
+              "product": "Core i7-14700 盒裝",
+              "price": 9999,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "core-ultra-7-265k": {
+          "avg": 10000,
+          "price": 10000,
+          "product": "Core Ultra 7 265K 盒裝",
+          "shop": "PChome（南紡購物中心）",
+          "brands": [
+            {
+              "brand": "Intel",
+              "product": "Core Ultra 7 265K 盒裝",
+              "price": 10000,
+              "shop": "PChome（南紡購物中心）"
+            }
+          ]
+        }
+      }
     }
   ]
 }
