@@ -2252,6 +2252,119 @@
           ]
         }
       }
+    },
+    {
+      "date": "2026-12-28",
+      "prices": {
+        "ddr5-16gb": {
+          "avg": 8250,
+          "price": 7999,
+          "product": "威剛 16GB DDR5-5600 CL46 AD5U560016G-S",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "威剛 16GB DDR5-5600 CL46 AD5U560016G-S",
+              "price": 7999,
+              "shop": "原價屋"
+            },
+            {
+              "brand": "Kingston",
+              "product": "FURY Beast 16GB DDR5-5600 CL36 單條",
+              "price": 8500,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "ddr4-16gb": {
+          "avg": 4599,
+          "price": 4599,
+          "product": "威剛 16GB DDR4-3200 AD4U3200316G22-SGN",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "威剛 16GB DDR4-3200 AD4U3200316G22-SGN",
+              "price": 4599,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "rtx-5060-ti-16gb": {
+          "avg": 28223,
+          "price": 25590,
+          "product": "DUAL-RTX5060TI-O16G",
+          "shop": "欣亞",
+          "brands": [
+            {
+              "brand": "ASUS",
+              "product": "DUAL-RTX5060TI-O16G",
+              "price": 25590,
+              "shop": "欣亞"
+            },
+            {
+              "brand": "GIGABYTE",
+              "product": "RTX 5060 Ti WINDFORCE MAX OC 16G",
+              "price": 29090,
+              "shop": "欣亞"
+            },
+            {
+              "brand": "MSI",
+              "product": "RTX 5060 Ti 16G VENTUS 3X OC",
+              "price": 29990,
+              "shop": "欣亞"
+            }
+          ]
+        },
+        "rtx-5070": {
+          "avg": 31540,
+          "price": 30990,
+          "product": "RTX 5070 12G SHADOW 2X OC",
+          "shop": "欣亞",
+          "brands": [
+            {
+              "brand": "MSI",
+              "product": "RTX 5070 12G SHADOW 2X OC",
+              "price": 30990,
+              "shop": "欣亞"
+            },
+            {
+              "brand": "GIGABYTE",
+              "product": "RTX 5070 WINDFORCE OC SFF 12G",
+              "price": 32090,
+              "shop": "PChome"
+            }
+          ]
+        },
+        "ryzen-7-9800x3d": {
+          "avg": 14950,
+          "price": 14950,
+          "product": "Ryzen 7 9800X3D 代理盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "AMD",
+              "product": "Ryzen 7 9800X3D 代理盒裝",
+              "price": 14950,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "i7-14700": {
+          "avg": 9999,
+          "price": 9999,
+          "product": "Core i7-14700 代理盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "Intel",
+              "product": "Core i7-14700 代理盒裝",
+              "price": 9999,
+              "shop": "原價屋"
+            }
+          ]
+        }
+      }
     }
   ]
 }
