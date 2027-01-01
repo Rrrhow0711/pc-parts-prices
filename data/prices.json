@@ -2678,6 +2678,113 @@
           ]
         }
       }
+    },
+    {
+      "date": "2027-01-01",
+      "prices": {
+        "ddr5-16gb": {
+          "avg": 8124,
+          "price": 7999,
+          "product": "AD5U560016G-S DDR5-5600 16GB",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "AD5U560016G-S DDR5-5600 16GB",
+              "price": 7999,
+              "shop": "原價屋"
+            },
+            {
+              "brand": "Kingston",
+              "product": "FURY Beast DDR5-5600 16GB",
+              "price": 8250,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "ddr4-16gb": {
+          "avg": 4599,
+          "price": 4599,
+          "product": "AD4U3200316G22-SGN DDR4-3200 16GB",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "ADATA",
+              "product": "AD4U3200316G22-SGN DDR4-3200 16GB",
+              "price": 4599,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "rtx-5060-ti-16gb": {
+          "avg": 27990,
+          "price": 25990,
+          "product": "DUAL-RTX5060TI-O16G",
+          "shop": "momo",
+          "brands": [
+            {
+              "brand": "ASUS",
+              "product": "DUAL-RTX5060TI-O16G",
+              "price": 25990,
+              "shop": "momo"
+            },
+            {
+              "brand": "MSI",
+              "product": "RTX 5060 Ti 16G VENTUS 3X OC",
+              "price": 27990,
+              "shop": "momo"
+            },
+            {
+              "brand": "GIGABYTE",
+              "product": "RTX 5060 Ti WINDFORCE OC 16G",
+              "price": 29990,
+              "shop": "momo"
+            }
+          ]
+        },
+        "rtx-5070": {
+          "avg": 32990,
+          "price": 32990,
+          "product": "RTX 5070 EAGLE OC SFF 12G",
+          "shop": "欣亞",
+          "brands": [
+            {
+              "brand": "GIGABYTE",
+              "product": "RTX 5070 EAGLE OC SFF 12G",
+              "price": 32990,
+              "shop": "欣亞"
+            }
+          ]
+        },
+        "ryzen-7-9800x3d": {
+          "avg": 16150,
+          "price": 16150,
+          "product": "Ryzen 7 9800X3D 代理盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "AMD",
+              "product": "Ryzen 7 9800X3D 代理盒裝",
+              "price": 16150,
+              "shop": "原價屋"
+            }
+          ]
+        },
+        "i7-14700": {
+          "avg": 9999,
+          "price": 9999,
+          "product": "Core i7-14700 代理盒裝",
+          "shop": "原價屋",
+          "brands": [
+            {
+              "brand": "Intel",
+              "product": "Core i7-14700 代理盒裝",
+              "price": 9999,
+              "shop": "原價屋"
+            }
+          ]
+        }
+      }
     }
   ]
 }
